@@ -5,6 +5,8 @@ const app = express();
 // Read-get , Creating-post, Updating-put , patch ,
 // Deleting - delete
 
+app.use(express.json()); // parses JSON data
+
 const courses = [
   { id: 1, courseName: "Java", instructor: "Ananya", ratings: 4.7 },
   { id: 2, courseName: "JavaScript", instructor: "Tushar", ratings: 4.7 },
@@ -19,6 +21,13 @@ app.get("/topics/courses", (req, res) => {
 app.get("/topics/courses/:id", (req, res) => {
   let course = courses.find((course) => course.id === parseInt(req.params.id));
   res.send(course);
+});
+
+// Create a Resource - Post method
+
+app.post("/topics/courses", (req, res) => {
+  courses.push(req.body);
+  res.send("Course Created");
 });
 
 app.listen(8003, () => {
