@@ -30,6 +30,32 @@ app.post("/topics/courses", (req, res) => {
   res.send("Course Created");
 });
 
+// update
+
+app.patch('/topics/courses/:id' , (req , res)=>{
+    let course = courses.find((course) => course.id === parseInt(req.params.id));
+
+    course.courseName = req.body.courseName
+
+    res.send("course Updated")
+
+
+    // put and patch
+
+
+})
+
+app.delete('/topics/courses/:id' , (req , res)=>{
+    let course = courses.find((course) => course.id === parseInt(req.params.id));
+
+    // Write Delete Logic
+
+
+
+})
+
+
+
 app.listen(8003, () => {
   console.log("Server Started");
 });
