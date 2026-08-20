@@ -2,7 +2,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 
 
-const dburl = 'mongodb+srv://mrinalbhattacharya_db_user:gZLC7j9xKEOS491o@cluster0.9nfxbfg.mongodb.net/LMS?appName=Cluster0'
+const dburl = 'mongodb+srv://mrinalbhattacharya_db_user:gZLC7j9xKEOS491o@cluster0.9nfxbfg.mongodb.net/?appName=Cluster0'
 
 mongoose.connect(dburl).then(() => {
     console.log('DB Connected')
@@ -54,9 +54,9 @@ app.post('/topics/courses' , async (req , res)=>{
       res.send('Course Created')
 })
 
-// app.put //
+// app.put // findByIdAndUpdate
 
-// app.delete//
+// app.delete// findByIdAndDelete
 
 
 app.listen(8008, () => {
